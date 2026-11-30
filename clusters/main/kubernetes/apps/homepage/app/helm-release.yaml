@@ -40,19 +40,85 @@ spec:
         url: "${BACKBLAZE_URL}"
     persistence:
       config:
-        annotations:
-          volsync.backube/use-copy-trigger: "true"
-        volsync:
-          - name: config
-            type: restic
-            credentials: backblaze
-            cleanupCachePVC: true
-            dest:
-              enabled: ${RESTORE_PVCS}
-            src:
-              enabled: true
-              trigger:
-                schedule: 0 9 * * *
+        enabled: true
+        type: emptyDir
+        mountPath: /app/config
+    forceConfigFromValues: true
+    configmap:
+      config:
+        enabled: true
+        data:
+          custom.css: ""
+          custom.js: ""
+          kubernetes.yaml: |
+            mode: cluster
+            gateway: true
+          settings.yaml: |
+            ---
+            # see: https://gethomepage.dev/latest/configs/settings
+            language: en-CA
+            theme: dark
+            color: stone
+            background:
+              image: https://images.unsplash.com/photo-1502790671504-542ad42d5189?auto=format&fit=crop&w=2560&q=80
+              blur: md
+              saturate: 70
+              brightness: 70
+              opacity: 90
+            headerStyle: underlined
+            useEqualHeights: true
+            statusStyle: "dot"
+            layout:
+              Admin:
+                style: row
+                columns: 4
+              Misc:
+                style: row
+                columns: 4
+              Downloads:
+                style: row
+                columns: 4
+              Media:
+                style: row
+                columns: 4
+              Arrs:
+                style: row
+                columns: 4
+            providers:
+              longhorn:
+                url: http://longhorn-frontend.longhorn-system.svc.cluster.local:80
+          widgets.yaml: |
+            ---
+            # see: https://gethomepage.dev/latest/configs/widgets
+            - logo:
+            - resources:
+                cpu: true
+                memory: true
+                disk: /
+                uptime: true
+                network: true
+                refresh: 3000
+            - search:
+                provider: duckduckgo
+                target: _blank
+            - weatherapi:
+                latitude: 45.59159276068794
+                longitude: -73.52410225834836
+                units: metric
+                apiKey: ${WEATHERAPI_KEY}
+                cache: 5
+            - datetime:
+                text_size: xl
+                format:
+                  dateStyle: short
+                  timeStyle: short
+                  hour12: false
+          services.yaml: |
+            ---
+            # see: https://gethomepage.dev/latest/configs/services
+          bookmarks.yaml: |
+            ---
+            # see: https://gethomepage.dev/latest/configs/bookmarks
     route:
       main:
         enabled: true

@@ -34,6 +34,9 @@ spec:
         encrKey: "${BACKBLAZE_ENCR_KEY}"
         secretKey: "${BACKBLAZE_KEY}"
         url: "${BACKBLAZE_URL}"
+    persistence:
+      config:
+        enabled: false
     dependencies:
       postgresql:
         enabled: true
@@ -159,6 +162,14 @@ spec:
           - https://oleafly.${DOMAIN_0}/auth/callback/authelia
         consentMode: pre-configured
         preConfiguredConsentDuration: '1 year'
+      qbitmanage:
+        name: qBit Manage
+        secretHash: ${AUTHELIA_QBITMANAGE_CLIENT_SECRET_HASH}
+        redirectURIs:
+          - https://qbitmanage.${DOMAIN_0}/auth/oidc/callback
+        authorizationPolicy: qbitmanage
+        consentMode: pre-configured
+        preConfiguredConsentDuration: '1 year'
       qui:
         name: qui
         secretHash: ${AUTHELIA_QUI_CLIENT_SECRET_HASH}
@@ -226,6 +237,11 @@ spec:
                     rules:
                       - policy: deny
                         subject: 'user:admin'
+                  qbitmanage:
+                    default_policy: deny
+                    rules:
+                      - policy: two_factor
+                        subject: 'user:jgareau'
                 clients:
             {{- range $id, $c := .Values.oidcClients }}
             {{- if not $c.secretHash }}

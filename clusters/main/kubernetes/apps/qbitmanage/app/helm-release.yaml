@@ -94,5 +94,6 @@ spec:
                 QBT_WEB_SERVER: "true"
                 QBT_HOST: 0.0.0.0
                 QBT_PORT: 8080
-                QBT_SCHEDULE: 1440
                 QBT_CONFIG: /config/config.yml
+                QBT_PUBLIC_URL: https://qbitmanage.${DOMAIN_0}
+                QBT_TRUSTED_PROXIES: "${PODNET}"

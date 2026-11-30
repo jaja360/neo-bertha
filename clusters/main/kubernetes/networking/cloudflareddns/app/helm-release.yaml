@@ -26,6 +26,11 @@ spec:
     remediation:
       retries: 3
   values:
+    persistence:
+      config:
+        enabled: true
+        type: emptyDir
+        mountPath: /config
     workload:
       main:
         podSpec:

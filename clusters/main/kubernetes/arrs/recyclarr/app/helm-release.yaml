@@ -36,19 +36,23 @@ spec:
         url: "${BACKBLAZE_URL}"
     persistence:
       config:
-        annotations:
-          volsync.backube/use-copy-trigger: "true"
-        volsync:
-          - name: config
-            type: restic
-            credentials: backblaze
-            cleanupCachePVC: true
-            dest:
-              enabled: ${RESTORE_PVCS}
-            src:
-              enabled: true
-              trigger:
-                schedule: 0 9 * * *
+        enabled: true
+        type: emptyDir
+        mountPath: /config
+      recyclarr-config:
+        enabled: true
+        type: configmap
+        objectName: recyclarr-config
+        expandObjectName: false
+        mountPath: /config/recyclarr.yml
+        subPath: recyclarr.yml
+      recyclarr-settings:
+        enabled: true
+        type: configmap
+        objectName: recyclarr-config
+        expandObjectName: false
+        mountPath: /config/settings.yml
+        subPath: settings.yml
     workload:
       main:
         podSpec:

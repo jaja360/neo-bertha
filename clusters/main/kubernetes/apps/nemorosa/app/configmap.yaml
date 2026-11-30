@@ -13,9 +13,11 @@ data:
     import textwrap
     from pathlib import Path
 
+    qbit_api_key = os.environ.get("QBIT_API_KEY", "").strip()
     qbit_skip_auth = os.environ.get("QBIT_SKIP_AUTH", "false").lower() == "true"
-    qbit_username = "" if qbit_skip_auth else os.environ["QBIT_USERNAME"]
-    qbit_password = "" if qbit_skip_auth else os.environ["QBIT_PASSWORD"]
+    no_creds = qbit_skip_auth or bool(qbit_api_key)
+    qbit_username = "" if no_creds else os.environ.get("QBIT_USERNAME", "")
+    qbit_password = "" if no_creds else os.environ.get("QBIT_PASSWORD", "")
     qbit_host = os.environ.get("QBIT_HOST", "qbittorrent.qbittorrent.svc.cluster.local")
     qbit_port = os.environ.get("QBIT_PORT", "10095")
     api_key = os.environ.get("NEMOROSA_APIKEY", "").strip()
@@ -31,7 +33,9 @@ data:
         lztr_session = f"session={lztr_session}"
 
     config_dir = Path("/app/data/nemorosa")
+    render_dir = Path("/app/config")
     config_dir.mkdir(parents=True, exist_ok=True)
+    render_dir.mkdir(parents=True, exist_ok=True)
     Path("/medias/downloads/complete/-nemorosa-link").mkdir(parents=True, exist_ok=True)
 
     schema_marker = config_dir / ".db-schema-0.5.0"
@@ -74,6 +78,7 @@ data:
         downloader:
           - type: "qbittorrent"
             url: "http://{qbit_host}:{qbit_port}/"
+            api_key: "{qbit_api_key}"
             username: "{qbit_username}"
             password: "{qbit_password}"
             torrents_dir: ""
@@ -103,7 +108,7 @@ data:
         """
     )
 
-    (config_dir / "config.yml").write_text(config.replace("target_site: []", target_sites), encoding="utf-8")
+    (render_dir / "config.yml").write_text(config.replace("target_site: []", target_sites), encoding="utf-8")
     '
 
-    exec nemorosa --server --config /app/data/nemorosa/config.yml
+    exec nemorosa --server --config /app/config/config.yml

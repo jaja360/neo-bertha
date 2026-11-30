@@ -69,6 +69,10 @@ spec:
               enabled: true
               trigger:
                 schedule: 0 9 * * *
+      postgres-run:
+        enabled: true
+        type: emptyDir
+        mountPath: /var/run/postgresql
     service:
       main:
         type: LoadBalancer

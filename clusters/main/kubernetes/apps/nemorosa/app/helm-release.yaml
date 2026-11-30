@@ -41,12 +41,6 @@ spec:
       config:
         enabled: true
         mountPath: /app/data
-      medias:
-        enabled: true
-        type: nfs
-        mountPath: /medias
-        path: ${NFS_MEDIAS_PATH}
-        server: ${NFS_SERVER}
       bootstrap-script:
         enabled: true
         type: configmap
@@ -55,6 +49,16 @@ spec:
         defaultMode: "0755"
         mountPath: /bootstrap/render-and-start.sh
         subPath: render-and-start.sh
+      render:
+        enabled: true
+        type: emptyDir
+        mountPath: /app/config
+      medias:
+        enabled: true
+        type: nfs
+        mountPath: /medias
+        path: ${NFS_MEDIAS_PATH}
+        server: ${NFS_SERVER}
     workload:
       main:
         podSpec:
@@ -67,9 +71,7 @@ spec:
               env:
                 QBIT_HOST: qbittorrent.qbittorrent.svc.cluster.local
                 QBIT_PORT: "10095"
-                QBIT_SKIP_AUTH: "true"
-                QBIT_USERNAME: ${QBIT_USERNAME}
-                QBIT_PASSWORD: ${QBIT_PASSWORD}
+                QBIT_API_KEY: ${QBIT_API_KEY}
                 RED_APIKEY: ${RED_APIKEY}
                 OPS_APIKEY: ${OPS_APIKEY}
                 DIC_SESSION: ${DIC_SESSION}

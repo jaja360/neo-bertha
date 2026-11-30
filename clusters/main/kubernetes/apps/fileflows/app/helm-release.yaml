@@ -55,6 +55,14 @@ spec:
         mountPath: /medias
         path: ${NFS_MEDIAS_PATH}
         server: ${NFS_SERVER}
+      media:
+        enabled: true
+        type: emptyDir
+        mountPath: /media
+      temp:
+        enabled: true
+        type: emptyDir
+        mountPath: /temp
     service:
       main:
         type: LoadBalancer

@@ -54,10 +54,6 @@ spec:
         integrations:
           envoy:
             enabled: true
-            backendTrafficPolicy:
-              timeout:
-                http:
-                  streamIdleTimeout: 3600s
           certManager:
             enabled: true
             certificateIssuer: domain-0-le-prod

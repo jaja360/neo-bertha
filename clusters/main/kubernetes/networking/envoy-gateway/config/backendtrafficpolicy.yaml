@@ -13,3 +13,7 @@ spec:
       brotli: {}
     - type: Gzip
       gzip: {}
+  timeout:
+    http:
+      requestTimeout: 300s
+      streamIdleTimeout: 3600s

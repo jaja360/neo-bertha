@@ -39,6 +39,8 @@ spec:
       provisionerReplicaCount: ${NUMBER_OF_NODES}
       resizerReplicaCount: ${NUMBER_OF_NODES}
       snapshotterReplicaCount: ${NUMBER_OF_NODES}
+    longhornGlobalManager:
+      replicas: ${NUMBER_OF_NODES}
     longhornUI:
       replicas: ${NUMBER_OF_NODES}
     service:

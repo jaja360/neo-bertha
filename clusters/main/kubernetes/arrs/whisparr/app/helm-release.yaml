@@ -83,10 +83,6 @@ spec:
             auth:
               type: "authelia"
               internalHost: "authelia.authelia.svc.cluster.local:9091"
-            backendTrafficPolicy:
-              timeout:
-                http:
-                  streamIdleTimeout: 300s
           certManager:
             enabled: true
             certificateIssuer: domain-0-le-prod

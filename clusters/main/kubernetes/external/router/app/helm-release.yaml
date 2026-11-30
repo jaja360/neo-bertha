@@ -59,6 +59,7 @@ spec:
               type: "authelia"
               internalHost: "authelia.authelia.svc.cluster.local:9091"
             backendTrafficPolicy:
+              mergeType: StrategicMerge
               useClientProtocol: true
               httpUpgrade:
                 - type: websocket

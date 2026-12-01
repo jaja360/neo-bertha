@@ -102,10 +102,12 @@ spec:
                 cpu: "4"
                 memory: 4Gi
           backups:
+            serverName: nextcloud-cnpg-main-pg18
             enabled: true
             credentials: backblaze
             retentionPolicy: 7d
           recovery:
+            serverName: nextcloud-cnpg-main-pg18
             credentials: backblaze
       valkey:
         enabled: true

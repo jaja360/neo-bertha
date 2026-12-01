@@ -47,10 +47,12 @@ spec:
             instances: ${NUMBER_OF_NODES}
             singleNode: ${SINGLE_NODE}
           backups:
+            serverName: seerr-cnpg-main-pg18
             enabled: true
             credentials: backblaze
             retentionPolicy: 7d
           recovery:
+            serverName: seerr-cnpg-main-pg18
             credentials: backblaze
     persistence:
       config:

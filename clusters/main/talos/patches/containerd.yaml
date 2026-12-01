@@ -2,7 +2,7 @@ machine:
   files:
     - content: |
         [plugins."io.containerd.cri.v1.images"]
-          discard_unpacked_layers = false
+          discard_unpacked_layers = true
       permissions: 0
       path: /etc/cri/conf.d/20-customization.part
       op: create

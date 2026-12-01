@@ -1,5 +1,6 @@
 age.agekey
 etcd.backup
+db.snapshot
 sopssecret.yaml
 sopssecret*
 *sopssecret*

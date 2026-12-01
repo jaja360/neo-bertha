@@ -60,10 +60,12 @@ spec:
             instances: ${NUMBER_OF_NODES}
             singleNode: ${SINGLE_NODE}
           backups:
+            serverName: vaultwarden-cnpg-main-pg18
             enabled: true
             credentials: backblaze
             retentionPolicy: 7d
           recovery:
+            serverName: vaultwarden-cnpg-main-pg18
             credentials: backblaze
     service:
       main:

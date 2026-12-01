@@ -56,10 +56,12 @@ spec:
             postgresql:
               max_locks_per_transaction: "1024"
           backups:
+            serverName: tracearr-cnpg-main-pg18
             enabled: true
             credentials: backblaze
             retentionPolicy: 7d
           recovery:
+            serverName: tracearr-cnpg-main-pg18
             credentials: backblaze
     service:
       main:

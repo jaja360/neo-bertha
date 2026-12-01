@@ -3,7 +3,6 @@ kind: Kustomization
 resources:
   - bentopdf/ks.yaml
   - cross-seed/ks.yaml
-  - firefox/ks.yaml
   - fileflows/ks.yaml
   - homepage/ks.yaml
   - nemorosa/ks.yaml

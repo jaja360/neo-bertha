@@ -42,7 +42,6 @@ spec:
         path: ${NFS_MEDIAS_PATH}
         server: ${NFS_SERVER}
       config:
-        targetSelectAll: true
         annotations:
           volsync.backube/use-copy-trigger: "true"
         volsync:
@@ -60,10 +59,36 @@ spec:
         enabled: true
         type: pvc
         mountPath: "/config/Library/Application Support/Plex Media Server/Metadata"
+        annotations:
+          volsync.backube/use-copy-trigger: "true"
+        volsync:
+          - name: metadata
+            type: restic
+            credentials: backblaze
+            cleanupCachePVC: true
+            dest:
+              enabled: ${RESTORE_PVCS}
+            src:
+              enabled: true
+              trigger:
+                schedule: 0 9 * * *
       media:
         enabled: true
         type: pvc
         mountPath: "/config/Library/Application Support/Plex Media Server/Media"
+        annotations:
+          volsync.backube/use-copy-trigger: "true"
+        volsync:
+          - name: media
+            type: restic
+            credentials: backblaze
+            cleanupCachePVC: true
+            dest:
+              enabled: ${RESTORE_PVCS}
+            src:
+              enabled: true
+              trigger:
+                schedule: 0 9 * * *
       cache:
         enabled: true
         type: pvc

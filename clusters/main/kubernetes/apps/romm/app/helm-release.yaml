@@ -83,12 +83,25 @@ spec:
               enabled: true
               trigger:
                 schedule: 0 9 * * *
+      resources:
+        size: 200Gi
+        annotations:
+          volsync.backube/use-copy-trigger: "true"
+        volsync:
+          - name: resources
+            type: restic
+            credentials: backblaze
+            cleanupCachePVC: true
+            dest:
+              enabled: ${RESTORE_PVCS}
+            src:
+              enabled: true
+              trigger:
+                schedule: 0 9 * * *
       library:
         type: nfs
         path: ${NFS_MEDIAS_PATH}/romm
         server: ${NFS_SERVER}
-      resources:
-        size: 200Gi
     service:
       main:
         type: LoadBalancer
